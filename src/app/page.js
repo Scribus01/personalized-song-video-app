@@ -1,6 +1,8 @@
 'use client';
 
+import { supabase } from '@/lib/supabase';
 import { useState } from 'react';
+const [errorMsg, setErrorMsg] = useState('');
 import { Music, Mail, Calendar, Mic2, Heart, CheckCircle, Loader2, Sparkles, Bot, CreditCard, Video } from 'lucide-react';
 
 export default function Home() {
@@ -48,18 +50,29 @@ export default function Home() {
   };
 
   const handleSubmit = async (e) => {
-    e.preventDefault();
-    setIsSubmitting(true);
+  e.preventDefault();
+  setIsSubmitting(true);
+  setErrorMsg('');
 
-    // TODO: Replace with actual Supabase API call
-    // Simulating API call for now
-    setTimeout(() => {
-      const mockToken = Math.random().toString(36).substring(7);
-      setStatusLink(`/status/${mockToken}`);
-      setSubmitSuccess(true);
-      setIsSubmitting(false);
-    }, 1000);
-  };
+  const { data: token, error } = await supabase.rpc('create_order', {
+    p_recipient: formData.recipientName.trim(),
+    p_occasion: formData.occasion,
+    p_genre: formData.genre,
+    p_story: formData.story.trim(),
+    p_contact: formData.customerEmail.trim(),
+  });
+
+  if (error) {
+    console.error(error);
+    setErrorMsg('Something went wrong. Please try again.');
+    setIsSubmitting(false);
+    return;
+  }
+
+  setStatusLink(`/status/${token}`);
+  setSubmitSuccess(true);
+  setIsSubmitting(false);
+};
 
   if (submitSuccess) {
     return (
