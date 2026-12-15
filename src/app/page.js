@@ -2,7 +2,6 @@
 
 import { supabase } from '../lib/supabase';
 import { useState } from 'react';
-const [errorMsg, setErrorMsg] = useState('');
 import { Music, Mail, Calendar, Mic2, Heart, CheckCircle, Loader2, Sparkles, Bot, CreditCard, Video } from 'lucide-react';
 
 export default function Home() {
@@ -16,6 +15,7 @@ export default function Home() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitSuccess, setSubmitSuccess] = useState(false);
   const [statusLink, setStatusLink] = useState('');
+  const [errorMsg, setErrorMsg] = useState('');
 
   const occasions = [
     'Birthday',
