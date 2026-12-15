@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useState, useCallback } from 'react';
-import { supabase } from '@/lib/supabase';
+import { supabase } from '../../lib/supabase';
 
 const inputCls =
   'w-full px-3 py-2 border-2 rounded-lg dark:bg-gray-700 dark:text-white';

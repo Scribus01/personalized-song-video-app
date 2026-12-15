@@ -1,6 +1,6 @@
 'use client';
 
-import { supabase } from '@/lib/supabase';
+import { supabase } from '../lib/supabase';
 import { useState } from 'react';
 const [errorMsg, setErrorMsg] = useState('');
 import { Music, Mail, Calendar, Mic2, Heart, CheckCircle, Loader2, Sparkles, Bot, CreditCard, Video } from 'lucide-react';
