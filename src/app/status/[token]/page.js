@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { supabase } from '../../../lib/supabase';
 
@@ -11,7 +11,7 @@ const STAGES = [
   { key: 'delivered', label: 'Delivered' },
 ];
 
-export default function StatusPage() {
+function StatusContent() {
   const { token } = useParams();
   const [order, setOrder] = useState(null);
   const [delivery, setDelivery] = useState(null);
@@ -114,5 +114,16 @@ export default function StatusPage() {
         )}
       </div>
     </div>
+  );
+}
+export default function StatusPage() {
+  return (
+    <Suspense
+      fallback={
+        <div className="min-h-screen flex items-center justify-center">Loading…</div>
+      }
+    >
+      <StatusContent />
+    </Suspense>
   );
 }
