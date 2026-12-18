@@ -64,7 +64,9 @@ Thumbs.db
 
 # Keep these files
 !README.md
-!FRONTEND_DESIGN.md
 !AGENTS.md
 !package.json
-!package-lock.json
+
+# Just files
+*package-lock.json
+*FRONTEND_DESIGN.md

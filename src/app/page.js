@@ -76,27 +76,27 @@ export default function Home() {
 
   if (submitSuccess) {
     return (
-      <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-amber-50 dark:from-gray-900 dark:to-gray-800 flex items-center justify-center px-4 py-12">
-        <div className="max-w-md w-full bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 text-center">
+      <div className="min-h-screen bg-white dark:bg-[#121212] flex items-center justify-center px-4 py-12">
+        <div className="max-w-md w-full bg-white dark:bg-[#262626] rounded-2xl shadow-xl p-8 text-center border-2 border-black dark:border-[#C0C0C0]">
           <div className="mb-6">
-            <div className="mx-auto w-16 h-16 bg-green-100 dark:bg-green-900 rounded-full flex items-center justify-center">
-              <CheckCircle className="w-8 h-8 text-green-600 dark:text-green-400" />
+            <div className="mx-auto w-16 h-16 bg-gray-100 dark:bg-gray-800 rounded-full flex items-center justify-center">
+              <CheckCircle className="w-8 h-8 text-black dark:text-[#C0C0C0]" />
             </div>
           </div>
           
-          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-2xl font-bold text-black dark:text-white mb-4 font-[family-name:var(--font-space-grotesk)]">
             Order Submitted Successfully!
           </h2>
           
-          <p className="text-gray-600 dark:text-gray-300 mb-6">
+          <p className="text-gray-700 dark:text-[#C0C0C0] mb-6 font-[family-name:var(--font-inter)]">
             We've received your personalized song request. Check your email for a private link to track your order status.
           </p>
           
-          <div className="bg-emerald-50 dark:bg-emerald-900/30 rounded-lg p-4 mb-6">
-            <p className="text-sm text-gray-600 dark:text-gray-300 mb-2">Your status link:</p>
+          <div className="bg-gray-50 dark:bg-[#121212] rounded-lg p-4 mb-6 border border-gray-200 dark:border-gray-700">
+            <p className="text-sm text-gray-600 dark:text-[#C0C0C0] mb-2 font-[family-name:var(--font-inter)]">Your status link:</p>
             <a 
               href={statusLink}
-              className="text-emerald-700 dark:text-emerald-400 font-mono text-sm break-all hover:underline"
+              className="text-black dark:text-white font-mono text-sm break-all hover:underline"
             >
               {window.location.origin}{statusLink}
             </a>
@@ -113,7 +113,7 @@ export default function Home() {
                 customerEmail: ''
               });
             }}
-            className="w-full bg-emerald-700 text-white py-3 px-6 rounded-lg font-semibold hover:bg-emerald-800 transition-colors"
+            className="w-full bg-black text-white py-3 px-6 rounded-lg font-semibold hover:bg-[#262626] transition-colors font-[family-name:var(--font-space-grotesk)]"
           >
             Create Another Song
           </button>
@@ -123,32 +123,29 @@ export default function Home() {
   }
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-emerald-50 to-amber-50 dark:from-gray-900 dark:to-gray-800 py-12 px-4">
+    <div className="min-h-screen bg-white dark:bg-[#121212] py-12 px-4">
       <div className="max-w-2xl mx-auto">
         {/* Header */}
         <div className="text-center mb-10">
-          <div className="flex justify-center mb-4">
-            <Music className="w-16 h-16 text-emerald-700 dark:text-emerald-400" />
-          </div>
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+          <h1 className="text-4xl md:text-5xl font-bold text-black dark:text-white mb-4 font-[family-name:var(--font-space-grotesk)]">
             Personalized Song Gift
           </h1>
-          <p className="text-lg text-gray-600 dark:text-gray-300">
+          <p className="text-lg text-gray-700 dark:text-[#C0C0C0] font-[family-name:var(--font-inter)]">
             Create a unique, heartfelt song for your loved one
           </p>
-          <div className="mt-4 inline-flex items-center gap-2 bg-amber-100 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 px-4 py-2 rounded-full text-sm font-medium">
+          <div className="mt-4 inline-flex items-center gap-2 bg-gray-100 dark:bg-[#262626] text-black dark:text-[#C0C0C0] px-4 py-2 rounded-full text-sm font-medium border border-gray-300 dark:border-gray-700">
             <Sparkles className="w-4 h-4" />
             Prototype Version - Free Demo
           </div>
         </div>
 
         {/* Order Form */}
-        <div className="bg-white dark:bg-gray-800 rounded-2xl shadow-xl p-8 border-2 border-emerald-700">
+        <div className="bg-white dark:bg-[#262626] rounded-2xl shadow-xl p-8 border-2 border-black dark:border-[#C0C0C0]">
           <form onSubmit={handleSubmit} className="space-y-6">
             
             {/* Recipient Name */}
             <div>
-              <label htmlFor="recipientName" className="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
+              <label htmlFor="recipientName" className="flex items-center gap-2 text-sm font-semibold text-black dark:text-white mb-2 font-[family-name:var(--font-inter)]">
                 <Heart className="w-4 h-4" />
                 Recipient Name *
               </label>
@@ -160,14 +157,13 @@ export default function Home() {
                 onChange={handleChange}
                 required
                 placeholder="Who is this song for?"
-                className="w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-emerald-600 focus:border-transparent dark:bg-gray-700 dark:text-white transition-all"
-                style={{ borderColor: '#C68E17' }}
+                className="w-full px-4 py-3 border-2 border-[#C0C0C0] rounded-lg focus:ring-2 focus:ring-black focus:border-transparent dark:bg-[#121212] dark:text-white dark:border-gray-600 transition-all font-[family-name:var(--font-inter)]"
               />
             </div>
 
             {/* Occasion */}
             <div>
-              <label htmlFor="occasion" className="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
+              <label htmlFor="occasion" className="flex items-center gap-2 text-sm font-semibold text-black dark:text-white mb-2 font-[family-name:var(--font-inter)]">
                 <Calendar className="w-4 h-4" />
                 Occasion *
               </label>
@@ -177,8 +173,7 @@ export default function Home() {
                 value={formData.occasion}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-emerald-600 focus:border-transparent dark:bg-gray-700 dark:text-white transition-all"
-                style={{ borderColor: '#C68E17' }}
+                className="w-full px-4 py-3 border-2 border-[#C0C0C0] rounded-lg focus:ring-2 focus:ring-black focus:border-transparent dark:bg-[#121212] dark:text-white dark:border-gray-600 transition-all font-[family-name:var(--font-inter)]"
               >
                 <option value="">Select an occasion</option>
                 {occasions.map(occ => (
@@ -189,7 +184,7 @@ export default function Home() {
 
             {/* Genre */}
             <div>
-              <label htmlFor="genre" className="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
+              <label htmlFor="genre" className="flex items-center gap-2 text-sm font-semibold text-black dark:text-white mb-2 font-[family-name:var(--font-inter)]">
                 <Mic2 className="w-4 h-4" />
                 Music Genre *
               </label>
@@ -199,8 +194,7 @@ export default function Home() {
                 value={formData.genre}
                 onChange={handleChange}
                 required
-                className="w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-emerald-600 focus:border-transparent dark:bg-gray-700 dark:text-white transition-all"
-                style={{ borderColor: '#C68E17' }}
+                className="w-full px-4 py-3 border-2 border-[#C0C0C0] rounded-lg focus:ring-2 focus:ring-black focus:border-transparent dark:bg-[#121212] dark:text-white dark:border-gray-600 transition-all font-[family-name:var(--font-inter)]"
               >
                 <option value="">Select a genre</option>
                 {genres.map(g => (
@@ -211,7 +205,7 @@ export default function Home() {
 
             {/* Story/Details */}
             <div>
-              <label htmlFor="story" className="block text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
+              <label htmlFor="story" className="block text-sm font-semibold text-black dark:text-white mb-2 font-[family-name:var(--font-inter)]">
                 Tell Us Their Story *
               </label>
               <textarea
@@ -222,17 +216,16 @@ export default function Home() {
                 required
                 rows="5"
                 placeholder="Share details, memories, or special moments that should be included in the song..."
-                className="w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-emerald-600 focus:border-transparent dark:bg-gray-700 dark:text-white transition-all resize-none"
-                style={{ borderColor: '#C68E17' }}
+                className="w-full px-4 py-3 border-2 border-[#C0C0C0] rounded-lg focus:ring-2 focus:ring-black focus:border-transparent dark:bg-[#121212] dark:text-white dark:border-gray-600 transition-all resize-none font-[family-name:var(--font-inter)]"
               />
-              <p className="mt-2 text-sm text-gray-500 dark:text-gray-400">
+              <p className="mt-2 text-sm text-gray-500 dark:text-[#C0C0C0] font-[family-name:var(--font-inter)]">
                 The more details you share, the more personalized your song will be!
               </p>
             </div>
 
             {/* Customer Email */}
             <div>
-              <label htmlFor="customerEmail" className="flex items-center gap-2 text-sm font-semibold text-gray-700 dark:text-gray-200 mb-2">
+              <label htmlFor="customerEmail" className="flex items-center gap-2 text-sm font-semibold text-black dark:text-white mb-2 font-[family-name:var(--font-inter)]">
                 <Mail className="w-4 h-4" />
                 Your Email *
               </label>
@@ -244,18 +237,17 @@ export default function Home() {
                 onChange={handleChange}
                 required
                 placeholder="We'll send your order status link here"
-                className="w-full px-4 py-3 border-2 rounded-lg focus:ring-2 focus:ring-emerald-600 focus:border-transparent dark:bg-gray-700 dark:text-white transition-all"
-                style={{ borderColor: '#C68E17' }}
+                className="w-full px-4 py-3 border-2 border-[#C0C0C0] rounded-lg focus:ring-2 focus:ring-black focus:border-transparent dark:bg-[#121212] dark:text-white dark:border-gray-600 transition-all font-[family-name:var(--font-inter)]"
               />
             </div>
 
             {/* Pricing Info - Placeholder */}
-            <div className="bg-gradient-to-r from-emerald-50 to-amber-50 dark:from-emerald-900/20 dark:to-amber-900/20 rounded-lg p-4 border border-emerald-200 dark:border-emerald-700">
-              <p className="flex items-center gap-2 text-sm font-semibold text-emerald-900 dark:text-emerald-200 mb-1">
+            <div className="bg-gray-50 dark:bg-[#121212] rounded-lg p-4 border border-gray-200 dark:border-gray-700">
+              <p className="flex items-center gap-2 text-sm font-semibold text-black dark:text-white mb-1 font-[family-name:var(--font-inter)]">
                 <Sparkles className="w-4 h-4" />
                 Prototype Demo
               </p>
-              <p className="text-sm text-gray-700 dark:text-gray-300">
+              <p className="text-sm text-gray-700 dark:text-[#C0C0C0] font-[family-name:var(--font-inter)]">
                 This is a free proof-of-concept. Payment processing will be added in the next phase.
               </p>
             </div>
@@ -264,8 +256,7 @@ export default function Home() {
             <button
               type="submit"
               disabled={isSubmitting}
-              className="w-full bg-transparent py-4 px-6 rounded-lg font-bold text-lg transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg border-2 text-emerald-700 hover:bg-emerald-700 hover:text-white"
-              style={{ borderColor: '#C68E17' }}
+              className="w-full bg-transparent py-4 px-6 rounded-lg font-bold text-lg transition-all transform hover:scale-[1.02] disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none shadow-lg border-2 border-[#C0C0C0] text-black dark:text-white hover:bg-black hover:text-white dark:hover:bg-white dark:hover:text-black font-[family-name:var(--font-space-grotesk)]"
             >
               {isSubmitting ? (
                 <span className="flex items-center justify-center">
@@ -280,24 +271,24 @@ export default function Home() {
 
           {/* Features - Future Phases */}
           <div className="mt-8 pt-6 border-t border-gray-200 dark:border-gray-700">
-            <p className="text-xs text-gray-500 dark:text-gray-400 text-center mb-3">
+            <p className="text-xs text-gray-500 dark:text-[#C0C0C0] text-center mb-3 font-[family-name:var(--font-inter)]">
               Coming in future phases:
             </p>
             <div className="flex flex-wrap gap-2 justify-center">
-              <span className="flex items-center gap-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full">
-                <Bot className="w-3 h-3 text-emerald-700" />
+              <span className="flex items-center gap-1 text-xs bg-gray-100 dark:bg-[#262626] text-gray-700 dark:text-[#C0C0C0] px-3 py-1 rounded-full border border-gray-200 dark:border-gray-700 font-[family-name:var(--font-inter)]">
+                <Bot className="w-3 h-3 text-black dark:text-white" />
                 AI Lyrics
               </span>
-              <span className="flex items-center gap-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full">
-                <Mic2 className="w-3 h-3 text-emerald-700" />
+              <span className="flex items-center gap-1 text-xs bg-gray-100 dark:bg-[#262626] text-gray-700 dark:text-[#C0C0C0] px-3 py-1 rounded-full border border-gray-200 dark:border-gray-700 font-[family-name:var(--font-inter)]">
+                <Mic2 className="w-3 h-3 text-black dark:text-white" />
                 ElevenLabs Generation
               </span>
-              <span className="flex items-center gap-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full">
-                <CreditCard className="w-3 h-3 text-emerald-700" />
+              <span className="flex items-center gap-1 text-xs bg-gray-100 dark:bg-[#262626] text-gray-700 dark:text-[#C0C0C0] px-3 py-1 rounded-full border border-gray-200 dark:border-gray-700 font-[family-name:var(--font-inter)]">
+                <CreditCard className="w-3 h-3 text-black dark:text-white" />
                 Payment Integration
               </span>
-              <span className="flex items-center gap-1 text-xs bg-gray-100 dark:bg-gray-700 text-gray-600 dark:text-gray-300 px-3 py-1 rounded-full">
-                <Video className="w-3 h-3 text-emerald-700" />
+              <span className="flex items-center gap-1 text-xs bg-gray-100 dark:bg-[#262626] text-gray-700 dark:text-[#C0C0C0] px-3 py-1 rounded-full border border-gray-200 dark:border-gray-700 font-[family-name:var(--font-inter)]">
+                <Video className="w-3 h-3 text-black dark:text-white" />
                 Video Creation
               </span>
             </div>
@@ -305,7 +296,7 @@ export default function Home() {
         </div>
 
         {/* Info Section */}
-        <div className="mt-8 text-center text-sm text-gray-600 dark:text-gray-400">
+        <div className="mt-8 text-center text-sm text-gray-700 dark:text-[#C0C0C0] font-[family-name:var(--font-inter)]">
           <p>
             Your personalized song will be crafted by our team and delivered within 3-5 business days.
           </p>
