@@ -8,7 +8,7 @@ SongGift allows customers to order personalized songs for their loved ones. The 
 
 **Current Status:** Prototype/MVP - Free Demo Version
 
-## ✨ Features
+## ✨ Features.
 
 ### Customer Features
 - 🎁 **Order Form**: Submit personalized song requests with recipient details, occasion, genre, and story
